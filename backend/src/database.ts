@@ -1,10 +1,14 @@
 import sqlite3 from 'sqlite3';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // データベースファイルはバックエンドルートに作成
 const dbPath = path.resolve(__dirname, '../../reports.db');
 
-export const db = new sqlite3.Database(dbPath, (err) => {
+export const db = new sqlite3.Database(dbPath, (err: Error | null) => {
   if (err) {
     console.error('データベース接続エラー:', err.message);
   } else {
@@ -33,7 +37,7 @@ export const initializeDB = () => {
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `;
-  db.run(query, (err) => {
+  db.run(query, (err: Error | null) => {
     if (err) {
       console.error('テーブル作成に失敗しました:', err.message);
     } else {
